@@ -1,0 +1,4 @@
+{
+  "ignore": ["sessions/*", "sessions/**/*"],
+  "watch": ["src/*"]
+}

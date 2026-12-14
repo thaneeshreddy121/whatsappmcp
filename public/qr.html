@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Connect WhatsApp</title>
+<style>body{font-family:Arial;text-align:center;padding:40px} img{width:300px;border:1px solid #ddd;padding:10px}</style>
+</head>
+<body>
+<h1>📱 Connect Your WhatsApp to MCP</h1>
+<p>Open WhatsApp > Linked Devices > Link a Device > Scan this QR</p>
+<div id="box"><p>Loading QR...</p></div>
+<script>
+async function load(){
+  const r = await fetch('/api/qr');
+  const d = await r.json();
+  if(d.status === 'connected'){
+    document.getElementById('box').innerHTML = '<h2 style="color:green">✅ Connected! You can now use Claude.</h2>';
+  } else if(d.qr){
+    document.getElementById('box').innerHTML = `<img src="${d.qr}" /> <p>Scan this QR</p>`;
+  } else {
+    document.getElementById('box').innerHTML = '<p>Generating QR... wait 5 sec</p>';
+  }
+}
+setInterval(load, 3000);
+load();
+</script>
+
+
+<button onclick="logout()" style="padding:10px 20px;background:red;color:white;border:none;border-radius:5px;cursor:pointer;margin-top:20px">Logout / Scan Again</button>
+
+<script>
+async function logout(){
+  await fetch('/api/logout', {method: 'POST'});
+  alert('Logged out! New QR coming in 5 sec');
+  location.reload();
+}
+</script>
+</body>
+</html>

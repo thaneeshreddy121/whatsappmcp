@@ -1,0 +1,10 @@
+services:
+    - type: web
+    name: whatsapp-mcp
+    env: node
+    buildCommand: npm install
+    startCommand: node index.js
+    disk:
+      name: whatsapp-session
+      mountPath: /app/.wwebjs_auth
+      sizeGB: 1
