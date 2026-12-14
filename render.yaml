@@ -3,7 +3,7 @@ services:
     name: whatsapp-mcp
     env: node
     buildCommand: npm install
-    startCommand: node index.js
+    startCommand: node src/index.js
     disk:
       name: whatsapp-session
       mountPath: /app/.wwebjs_auth
