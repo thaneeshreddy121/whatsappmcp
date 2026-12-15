@@ -101,6 +101,4 @@ app.all('/mcp', async (req, res) => {
   await transport.handleRequest(req, res, req.body);
 });
 
-//app.listen(3000, () => console.log('Server on http://localhost:3000 - Open /qr'));
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('Server on port ' + PORT));
+app.listen(3000, () => console.log('Server on http://localhost:3000 - Open /qr'));
